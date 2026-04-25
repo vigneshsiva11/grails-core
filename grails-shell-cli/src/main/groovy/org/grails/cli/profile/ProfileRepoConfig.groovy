@@ -31,6 +31,14 @@ class ProfileRepoConfig {
     String username
     String password
 
+    static String getRepoUrlOverride() {
+        String repoUrl = System.getProperty('grails.repo.url') ?: System.getenv('GRAILS_REPO_URL')
+        if (repoUrl?.startsWith('~')) {
+            repoUrl = System.getProperty('user.home') + repoUrl.substring(1)
+        }
+        repoUrl
+    }
+
     static List<ProfileRepoConfig> getConfiguredRepositories() {
         List<ProfileRepoConfig> repos = []
 
@@ -53,7 +61,7 @@ class ProfileRepoConfig {
         }
 
         // If the repo url from the wrapper is set, then the wrapper has been configured for a local install, so honor it as a valid source
-        String repoUrl = System.getProperty('grails.repo.url') ?: System.getenv('GRAILS_REPO_URL')
+        String repoUrl = getRepoUrlOverride()
         if (repoUrl) {
             List<String> overrideRepos = Arrays.stream(repoUrl.split(';'))
                     .map(String::trim)

@@ -37,6 +37,7 @@ import org.grails.cli.profile.CommandDescription
 import org.grails.cli.profile.ExecutionContext
 import org.grails.cli.profile.Feature
 import org.grails.cli.profile.Profile
+import org.grails.cli.profile.ProfileRepoConfig
 import org.grails.cli.profile.ProfileRepository
 import org.grails.cli.profile.ProfileRepositoryAware
 import org.grails.cli.profile.commands.io.GradleDependency
@@ -501,7 +502,7 @@ class CreateAppCommand extends ArgumentCompletingCommand implements ProfileRepos
 
     private List<GrailsGradleRepository> createRepositoryList(List<String> baseRepositories) {
         List<GrailsGradleRepository> configuredRepositories = []
-        String overrideRepo = System.getProperty('grails.repo.url') ?: System.getenv('GRAILS_REPO_URL')
+        String overrideRepo = ProfileRepoConfig.getRepoUrlOverride()
         if (overrideRepo) {
             List<String> overrideRepos = Arrays.stream(overrideRepo.split(';'))
                     .map(String::trim)
